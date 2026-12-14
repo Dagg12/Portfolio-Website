@@ -2236,3 +2236,32 @@ body {
 @media(prefers-reduced-motion:reduce) {
   .d12-matrix-project .project-image::after { animation:none; }
 }
+
+/* Theme-aware 3D atmosphere and cinematic project motion */
+.hero-section{isolation:isolate;position:relative;overflow:hidden}
+.d12-hero-3d{position:absolute;z-index:0;inset:0;width:100%;height:100%;pointer-events:none;opacity:.76}
+.hero-content{z-index:2;position:relative}.hero-image-wrapper{position:relative;z-index:2}
+.hero-section::before,.section::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 82% 22%,rgba(37,99,235,.12),transparent 42%),radial-gradient(ellipse at 12% 82%,rgba(139,92,246,.08),transparent 38%)}
+[data-theme="light"] .hero-section::before,[data-theme="light"] .section::before{background:radial-gradient(ellipse at 82% 22%,rgba(59,130,246,.10),transparent 42%),radial-gradient(ellipse at 12% 82%,rgba(139,92,246,.055),transparent 38%)}
+.hero-section .container,.section .container{position:relative;z-index:1}
+.d12-slider-shell{perspective:1500px}
+.d12-current-project{transform-style:preserve-3d;backface-visibility:hidden;will-change:transform,opacity}
+.d12-slide-enter.d12-slide-next{animation:d12CinematicNext .82s cubic-bezier(.2,.78,.2,1) both}
+.d12-slide-enter.d12-slide-prev{animation:d12CinematicPrev .82s cubic-bezier(.2,.78,.2,1) both}
+@keyframes d12CinematicNext{0%{opacity:0;transform:translate3d(9%,24px,-120px) rotateY(-13deg) scale(.94);filter:blur(9px)}55%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0) rotateY(0) scale(1)}}
+@keyframes d12CinematicPrev{0%{opacity:0;transform:translate3d(-9%,24px,-120px) rotateY(13deg) scale(.94);filter:blur(9px)}55%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0) rotateY(0) scale(1)}}
+.d12-current-project .project-image{overflow:hidden;position:relative}
+.d12-current-project .project-image img{transition:transform 1.1s cubic-bezier(.2,.75,.2,1),filter .8s ease}
+.d12-current-project:hover .project-image img{transform:scale(1.055);filter:saturate(1.12)}
+.d12-current-project .project-content{animation:d12ContentReveal .7s .12s both}
+@keyframes d12ContentReveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.d12-slide-arrow{transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.d12-slide-arrow:hover{transform:translateY(-3px) scale(1.08);box-shadow:0 12px 32px rgba(37,99,235,.3)}
+.d12-slide-dot:hover{transform:scale(1.35)}
+.d12-slide-progress span{transition:width .55s cubic-bezier(.2,.8,.2,1)}
+[data-theme="light"] .d12-project-filter{background:rgba(255,255,255,.78);color:#475569;border-color:rgba(37,99,235,.18)}
+[data-theme="light"] .d12-project-filter.active{color:#fff;background:linear-gradient(120deg,#2563eb,#7c3aed)}
+[data-theme="light"] .d12-tech-tag{background:rgba(255,255,255,.86);color:#334155;border-color:rgba(37,99,235,.15)}
+[data-theme="light"] .d12-store-card{background:rgba(255,255,255,.88)}
+@media(max-width:767px){.d12-hero-3d{opacity:.28!important}.d12-current-project .project-content{animation:none}}
+@media(prefers-reduced-motion:reduce){.d12-slide-enter.d12-slide-next,.d12-slide-enter.d12-slide-prev,.d12-current-project .project-content{animation:none!important}.d12-current-project .project-image img{transition:none!important}}
