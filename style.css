@@ -2153,3 +2153,86 @@ body {
 .d12-tech-tag i{display:inline-block;transform-style:preserve-3d;transition:transform .35s ease}
 .d12-tech-tag:hover i{transform:perspective(300px) rotateY(360deg) scale(1.12)}
 @media(max-width:767px){.matrix-background{display:none!important}}
+
+
+/* Mobile visibility repair, richer skill icons and live digital-rain treatment */
+@media (max-width: 767px) {
+  /* AOS can leave content transparent when its mobile init is delayed or interrupted. */
+  [data-aos], [data-aos].aos-init, [data-aos].aos-animate {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  #skills, #experience, #skills .container, #experience .container,
+  #skills .skills-grid, #experience .timeline,
+  #skills .skill-category, #experience .timeline-item,
+  #skills .skill-items, #experience .timeline-content {
+    display: block;
+    visibility: visible !important;
+    opacity: 1 !important;
+    min-width: 0;
+  }
+  #skills .skills-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
+  #skills .skill-category { padding:19px 17px; margin:0; }
+  #experience .timeline-item { margin-bottom:20px; }
+  #experience .timeline-content { width:100%; overflow-wrap:anywhere; }
+  #experience .timeline-header { align-items:flex-start; gap:8px; }
+  #experience .timeline-date { white-space:normal; }
+  .matrix-background { display:block !important; opacity:.48; pointer-events:none; }
+  .hero-section, .about-section, .skills-section, .experience-section,
+  .d12-store-section { isolation:isolate; }
+}
+.matrix-background { z-index:0; pointer-events:none; }
+.hero-content, .about-section .container, .skills-section .container,
+.experience-section .container, .d12-store-section .container { position:relative; z-index:1; }
+.skill-name { display:inline-flex; align-items:center; gap:9px; }
+.skill-name i {
+  width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center;
+  flex:0 0 30px; font-size:1.42rem; line-height:1;
+  filter:drop-shadow(0 3px 7px rgba(15,23,42,.18));
+}
+.skill-name i.fa-html5 { color:#e34f26; }
+.skill-name i.fa-css3-alt { color:#1572b6; }
+.skill-name i.fa-js { color:#f7df1e; }
+.skill-name i.fa-java { color:#e76f00; }
+.skill-name i.fa-python { color:#3776ab; }
+.skill-name i.fa-react { color:#61dafb; }
+.skill-name i.fa-node-js { color:#539e43; }
+.skill-name i.fa-git-alt { color:#f05032; }
+.skill-name i.fa-github { color:#8b949e; }
+.skill-name i.fa-linux { color:#e5b83b; }
+.skill-name i.fa-whatsapp { color:#25d366; }
+.skill-name i.fa-fire { color:#ff8a00; }
+.skill-name i.fa-microsoft { color:#00a4ef; }
+.skill-name i.fa-bootstrap { color:#7952b3; }
+.skill-item { min-width:0; }
+.skill-info { gap:12px; }
+.skill-percentage { flex:0 0 auto; }
+@media (max-width:767px) {
+  .skill-name { font-size:.9rem; }
+  .skill-name i { width:34px; height:34px; flex-basis:34px; font-size:1.58rem; }
+  .skill-category-title { font-size:1rem; }
+  .skill-item { padding:5px 0; }
+  .timeline-list li { align-items:flex-start; line-height:1.6; }
+}
+/* Featured THAMAS and DaggWorld slides get a subtle animated digital-rain overlay. */
+.d12-matrix-project .project-image { isolation:isolate; }
+.d12-matrix-project .project-image::after {
+  content:"01 10 01 11 00 10 01 00 11 01 10 00";
+  position:absolute; inset:0; z-index:1; pointer-events:none;
+  display:flex; align-items:flex-start; justify-content:space-around;
+  overflow:hidden; padding:8px 3px; white-space:normal; overflow-wrap:anywhere;
+  font:700 .65rem/2.2 monospace; letter-spacing:.3em;
+  color:rgba(45,212,191,.48); text-shadow:0 0 8px rgba(45,212,191,.45);
+  background:repeating-linear-gradient(180deg,transparent 0 18px,rgba(45,212,191,.08) 19px,transparent 21px);
+  opacity:.36; animation:d12DigitalRain 9s linear infinite;
+}
+.d12-matrix-project .project-overlay, .d12-matrix-project .d12-project-status { z-index:2; }
+@keyframes d12DigitalRain {
+  0% { background-position:0 -120px; transform:translateY(-4px); }
+  100% { background-position:0 180px; transform:translateY(4px); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .d12-matrix-project .project-image::after { animation:none; }
+}
