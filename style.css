@@ -2146,3 +2146,10 @@ body {
   .d12-image-open{display:none}
 }
 @media(prefers-reduced-motion:reduce){.d12-current-project{animation:none}.d12-current-project .project-image img,.d12-slide-arrow,.d12-slide-dot{transition:none}}
+
+/* Lightweight 3D micro-interactions for technology icons */
+.skill-name i{display:inline-block;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .3s ease}
+.skill-item:hover .skill-name i{transform:perspective(500px) rotateY(360deg) translateZ(5px);filter:drop-shadow(0 4px 8px rgba(59,130,246,.28))}
+.d12-tech-tag i{display:inline-block;transform-style:preserve-3d;transition:transform .35s ease}
+.d12-tech-tag:hover i{transform:perspective(300px) rotateY(360deg) scale(1.12)}
+@media(max-width:767px){.matrix-background{display:none!important}}
