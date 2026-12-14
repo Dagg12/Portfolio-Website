@@ -2265,3 +2265,29 @@ body {
 [data-theme="light"] .d12-store-card{background:rgba(255,255,255,.88)}
 @media(max-width:767px){.d12-hero-3d{opacity:.28!important}.d12-current-project .project-content{animation:none}}
 @media(prefers-reduced-motion:reduce){.d12-slide-enter.d12-slide-next,.d12-slide-enter.d12-slide-prev,.d12-current-project .project-content{animation:none!important}.d12-current-project .project-image img{transition:none!important}}
+
+/* Interaction repair: keep all navigation controls above decorative canvases */
+#navbar{z-index:9000!important;isolation:isolate}
+#navbar .nav-container{position:relative;z-index:9001}
+#navbar .nav-actions{position:relative;z-index:9003;display:flex;align-items:center;gap:12px}
+#navbar .theme-toggle,#navbar .hamburger{position:relative;z-index:9004;pointer-events:auto!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#navbar .theme-toggle{min-width:44px;min-height:44px}
+#navbar .hamburger{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+#navbar .nav-links{z-index:9002;pointer-events:auto}
+#navbar .nav-links a{display:block;min-height:44px;line-height:44px;touch-action:manipulation}
+.matrix-background,.d12-hero-3d,.d12-hero-art{pointer-events:none!important}
+@media(max-width:992px){
+  #navbar .nav-links{top:0;right:0;bottom:0;width:min(82vw,340px);height:100dvh;padding:100px 28px 32px;justify-content:flex-start;align-items:stretch;gap:10px;transform:translateX(105%);transition:transform .38s cubic-bezier(.2,.8,.2,1);visibility:hidden;pointer-events:none;background:var(--bg-secondary);box-shadow:-18px 0 55px rgba(0,0,0,.22)}
+  #navbar .nav-links.open{transform:translateX(0);visibility:visible;pointer-events:auto}
+  #navbar .nav-links li{width:100%}
+  #navbar .nav-links a{padding:8px 12px;border-radius:12px}
+  #navbar .nav-links a:active{background:rgba(37,99,235,.12)}
+  #navbar .hamburger{display:flex}
+}
+@media(min-width:993px){#navbar .nav-links{transform:none!important;visibility:visible!important;pointer-events:auto!important}}
+/* Show complete project artwork instead of aggressively cropping screenshots */
+.d12-current-project .project-image{display:flex;align-items:center;justify-content:center;min-height:260px;background:linear-gradient(145deg,#0b1224,#172554);overflow:hidden}
+.d12-current-project .project-image img{width:100%;height:100%;min-height:260px;max-height:520px;object-fit:contain!important;object-position:center!important;padding:0;background:transparent}
+[data-theme="light"] .d12-current-project .project-image{background:linear-gradient(145deg,#f1f5f9,#e0e7ff)}
+.d12-current-project .project-image:focus-visible,#navbar button:focus-visible,#navbar a:focus-visible,.d12-slide-arrow:focus-visible,.d12-project-filter:focus-visible{outline:3px solid #38bdf8;outline-offset:3px}
+@media(max-width:760px){.d12-current-project .project-image,.d12-current-project .project-image img{min-height:0;aspect-ratio:16/10;max-height:none}.d12-current-project .project-image img{object-fit:contain!important;padding:8px}}
