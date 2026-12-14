@@ -2420,3 +2420,35 @@ body {
   #projects .container{overflow:visible!important}
   .d12-slider-shell,.d12-project-stage{width:100%!important;min-width:0!important}
 }
+
+/* Keep hamburger appearance consistent while ensuring its hit target works */
+#navbar #hamburger{
+  appearance:none!important;-webkit-appearance:none!important;
+  background:transparent!important;
+  color:var(--text-primary)!important;
+  border:0!important;border-radius:10px!important;
+  box-shadow:none!important;
+  opacity:1!important;
+  filter:none!important;
+  cursor:pointer!important;
+  pointer-events:auto!important;
+  position:relative!important;
+  z-index:10001!important;
+  isolation:isolate;
+}
+#navbar #hamburger span{
+  display:block!important;
+  width:26px!important;height:2.5px!important;
+  background:var(--text-primary)!important;
+  opacity:1!important;visibility:visible!important;
+  border-radius:99px!important;
+  transition:transform .2s ease,opacity .2s ease!important;
+}
+#navbar #hamburger.active span:nth-child(1){transform:translateY(7.5px) rotate(45deg)!important}
+#navbar #hamburger.active span:nth-child(2){opacity:0!important}
+#navbar #hamburger.active span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)!important}
+@media(max-width:992px){
+  #navbar #navLinks{z-index:99999!important}
+  #navbar #navLinks.open{pointer-events:auto!important;visibility:visible!important;opacity:1!important;transform:translate3d(0,0,0)!important}
+  #navbar #navLinks a{cursor:pointer!important}
+}
