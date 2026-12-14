@@ -1,41 +1,41 @@
-# Vhukhudo Kevin Thamaga - Professional Portfolio
+# Vhukhudo Kevin Thamaga — Software Developer & ICT Specialist
 
-![Portfolio Screenshot](https://via.placeholder.com/1200x600/1E293B/2563EB?text=Portfolio+Preview)
+Professional portfolio showcasing full-stack web development, business systems, client websites, software projects and ICT/networking experience.
 
-## 🚀 Overview
+**Live portfolio:** https://dagg12.github.io/Portfolio-Website/
 
-This is a **complete, production-ready professional portfolio website** for Vhukhudo Kevin Thamaga, a final-year BSc IT student at North-West University.  
-It features a **Matrix rain background**, glassmorphism, dark/light mode, animations, and a fully responsive design – all built from scratch with **HTML5**, **CSS3**, and **JavaScript**.
+## Profile
 
----
+Software Developer and ICT Specialist with a completed BSc in Information Technology from North-West University (2026). I build responsive web experiences, practical business applications and technology solutions for real client requirements.
 
-## ✨ Features
+## Core technology stack
 
-### 🎨 Design
-- **Matrix Rain Background** (hacking/coding vibe) on hero section
-- **Glassmorphism** UI with backdrop blur
-- **Dark / Light Mode** toggle with local storage
-- **Custom cursor** (desktop)
-- **Modern typography** (Inter)
-- **Soft shadows & gradients**
+- **Frontend:** HTML5, CSS3, JavaScript (ES6+), React, Vite, Tailwind CSS, GSAP
+- **Backend:** Node.js, REST APIs, C#, ASP.NET Web Forms, Java, Python
+- **Databases & cloud:** Firebase, Firebase Authentication, Cloud Firestore, Supabase, MySQL, Oracle Database, SQL
+- **Integrations & APIs:** REST API integration, Firebase SDK, WhatsApp click-to-chat links, Google Maps embeds, jsPDF document generation
+- **Tools & infrastructure:** Git, GitHub, VS Code, Visual Studio, Linux, Bash, Cisco Packet Tracer
+- **Networking & security:** IPv4, subnetting, routing and switching, VLANs, DHCP, DNS, WiFi troubleshooting and Kali Linux fundamentals
 
-### 🧩 Sections
-- Preloader, Sticky Nav, Hero (typed effect), About (animated stats), Skills (progress bars), Projects (cards with tech badges), Experience & Education (timelines), Certificates, GitHub (live repo fetch), Contact (cards + form), Footer.
+## Featured work
 
-### ⚡ Interactions
-- AOS scroll animations, Typed.js, Matrix rain, Animated skill bars, Scroll progress, Back to top, Smooth scrolling, Mobile hamburger menu.
+- [From Fear to Freedom — Refilwe Mogale](https://www.refilwemogale.co.za/)
+- [Knot & Cross](https://knotandcross.co.za/) — client project in development
+- [Conference Management Tool](https://conference-management-tool-nine.vercel.app/) — university team project; frontend team and backend contribution
+- [DaggWorld Business OS](https://daggworld-business-toolkit.web.app/)
+- [Centalytics — Hospital Management](https://centalytics-cef6c.web.app/)
+- [THAMAS TECH WORLD](https://dagg12.github.io/Thamas-portfolio/)
+- [Naledi Nail Studio](https://dagg12.github.io/Naledi-Portfolio-/)
+- [Nare & Philippine](https://dagg12.github.io/Philippine-website/)
 
-### 📱 Fully Responsive
-- Desktop, Laptop, Tablet, Mobile.
+## Website features
 
----
+- Mobile-first responsive layout
+- One-project-at-a-time slideshow with category filters, touch swipe, keyboard navigation and direct project links
+- Technology stack and API integration overview
+- Professional profile, experience, education and contact information
+- Lightweight motion effects and accessible reduced-motion support
 
-## 🛠️ Technologies
+## Built with
 
-- HTML5, CSS3, JavaScript (ES6)
-- Font Awesome, Google Fonts (Inter)
-- AOS, Typed.js, Matrix rain (canvas)
-
----
-
-## 📂 Project Structure
+HTML, CSS and vanilla JavaScript, with Font Awesome, Google Fonts, AOS and Typed.js for interface elements and motion.
