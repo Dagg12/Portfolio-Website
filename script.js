@@ -142,8 +142,25 @@
     }
 
     const navbar=$('#navbar'),progress=$('#scrollProgress'),top=$('#backToTop'); addEventListener('scroll',()=>{navbar?.classList.toggle('scrolled',scrollY>50);if(progress)progress.style.width=`${Math.min(100,(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))*100)}%`;top?.classList.toggle('visible',scrollY>400)},{passive:true}); top?.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
-    const hamburger=$('#hamburger'),navLinks=$('#navLinks'); if(hamburger&&navLinks){hamburger.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');hamburger.classList.toggle('active',open);hamburger.setAttribute('aria-expanded',String(open))});navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')))}
-    const theme=$('#themeToggle'); if(theme){const icon=theme.querySelector('i'),saved=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',saved);if(icon)icon.className=saved==='dark'?'fas fa-sun':'fas fa-moon';theme.addEventListener('click',()=>{const next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);localStorage.setItem('theme',next);if(icon)icon.className=next==='dark'?'fas fa-sun':'fas fa-moon'})}
+    // Reliable touch-friendly navigation and theme controls.
+    const hamburger=$('#hamburger'),navLinks=$('#navLinks'),navbarEl=$('#navbar');
+    const closeMobileMenu=()=>{if(!hamburger||!navLinks)return;navLinks.classList.remove('open');hamburger.classList.remove('active');hamburger.setAttribute('aria-expanded','false');document.body.classList.remove('d12-menu-open')};
+    if(hamburger&&navLinks){
+      hamburger.type='button';hamburger.setAttribute('aria-controls','navLinks');
+      hamburger.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const open=!navLinks.classList.contains('open');navLinks.classList.toggle('open',open);hamburger.classList.toggle('active',open);hamburger.setAttribute('aria-expanded',String(open));document.body.classList.toggle('d12-menu-open',open)}, {passive:false});
+      navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>closeMobileMenu()));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileMenu()});
+      document.addEventListener('click',e=>{if(navLinks.classList.contains('open')&&!navbarEl?.contains(e.target))closeMobileMenu()});
+      window.addEventListener('resize',()=>{if(innerWidth>992)closeMobileMenu()},{passive:true});
+    }
+    const theme=$('#themeToggle');
+    if(theme){
+      theme.type='button';const icon=theme.querySelector('i');
+      let saved='dark';try{saved=localStorage.getItem('theme')||'dark'}catch(_){}
+      const applyTheme=value=>{const next=value==='light'?'light':'dark';document.documentElement.setAttribute('data-theme',next);theme.setAttribute('aria-label',next==='dark'?'Switch to light mode':'Switch to dark mode');theme.setAttribute('aria-pressed',String(next==='light'));if(icon)icon.className=next==='dark'?'fas fa-sun':'fas fa-moon';try{localStorage.setItem('theme',next)}catch(_){}};
+      applyTheme(saved);
+      theme.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')},{passive:false});
+    }
     $$('.skill-progress').forEach(bar=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){bar.style.width=(bar.dataset.width||0)+'%';io.disconnect()}}),{threshold:.3});io.observe(bar)});
     stats.forEach(el=>{if(el.textContent==='Client')return;const target=parseInt(el.dataset.count,10);if(!target)return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){let n=0;const timer=setInterval(()=>{n+=Math.max(1,Math.ceil(target/40));if(n>=target){n=target;clearInterval(timer)}el.textContent=n+'+'},25);io.disconnect()}}),{threshold:.5});io.observe(el)});
     $$('.nav-link[href^="#"],.scroll-link[href^="#"]').forEach(link=>link.addEventListener('click',e=>{const target=document.querySelector(link.getAttribute('href'));if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'})}}));
