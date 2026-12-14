@@ -142,17 +142,7 @@
     }
 
     const navbar=$('#navbar'),progress=$('#scrollProgress'),top=$('#backToTop'); addEventListener('scroll',()=>{navbar?.classList.toggle('scrolled',scrollY>50);if(progress)progress.style.width=`${Math.min(100,(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))*100)}%`;top?.classList.toggle('visible',scrollY>400)},{passive:true}); top?.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
-    // Reliable touch-friendly navigation and theme controls.
-    const hamburger=$('#hamburger'),navLinks=$('#navLinks'),navbarEl=$('#navbar');
-    const closeMobileMenu=()=>{if(!hamburger||!navLinks)return;navLinks.classList.remove('open');hamburger.classList.remove('active');hamburger.setAttribute('aria-expanded','false');document.body.classList.remove('d12-menu-open')};
-    if(hamburger&&navLinks){
-      hamburger.type='button';hamburger.setAttribute('aria-controls','navLinks');
-      hamburger.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const open=!navLinks.classList.contains('open');navLinks.classList.toggle('open',open);hamburger.classList.toggle('active',open);hamburger.setAttribute('aria-expanded',String(open));document.body.classList.toggle('d12-menu-open',open)}, {passive:false});
-      navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>closeMobileMenu()));
-      document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileMenu()});
-      document.addEventListener('click',e=>{if(navLinks.classList.contains('open')&&!navbarEl?.contains(e.target))closeMobileMenu()});
-      window.addEventListener('resize',()=>{if(innerWidth>992)closeMobileMenu()},{passive:true});
-    }
+    // Mobile menu is handled by the isolated, delegated handler in index.html.
     const theme=$('#themeToggle');
     if(theme){
       theme.type='button';const icon=theme.querySelector('i');
