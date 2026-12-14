@@ -641,5 +641,33 @@
     <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="script.js"></script>
+    <script>
+    /* Isolated mobile navigation handler: independent of animation libraries and page initialisation. */
+    (() => {
+      const initMenu = () => {
+        const button = document.getElementById('hamburger');
+        const menu = document.getElementById('navLinks');
+        if (!button || !menu || button.dataset.menuReady === '1') return;
+        button.dataset.menuReady = '1';
+        const setOpen = (open) => {
+          menu.classList.toggle('open', open);
+          button.classList.toggle('active', open);
+          button.setAttribute('aria-expanded', open ? 'true' : 'false');
+          button.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+          document.body.classList.toggle('d12-menu-open', open);
+        };
+        button.addEventListener('click', (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          setOpen(button.getAttribute('aria-expanded') !== 'true');
+        }, true);
+        menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false), true));
+        document.addEventListener('keydown', event => { if (event.key === 'Escape') setOpen(false); });
+        window.addEventListener('resize', () => { if (window.innerWidth > 992) setOpen(false); }, {passive:true});
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMenu, {once:true});
+      else initMenu();
+    })();
+    </script>
 </body>
 </html>
