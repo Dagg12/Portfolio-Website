@@ -12,11 +12,11 @@ Software Developer and ICT Specialist with undergraduate studies in Information 
 
 My portfolio reflects technologies I have worked with across personal, academic and client projects. Proficiency varies by technology; project descriptions identify the tools used in each build.
 
-- **Frontend:** HTML5, CSS3, JavaScript (ES6+), React, Vite, Tailwind CSS, GSAP
+- **Frontend:** HTML5, CSS3, JavaScript (ES6+), TypeScript, React, Next.js, Vite, Tailwind CSS, GSAP
 - **Backend:** Node.js, REST APIs, C#, ASP.NET Web Forms, Java, Python
-- **Databases & cloud:** Firebase, Firebase Authentication, Cloud Firestore, Supabase, MySQL, Oracle Database, SQL
+- **Databases & cloud:** Firebase, Firebase Authentication, Cloud Firestore, Supabase, Supabase Auth, MySQL, Oracle Database, SQL
 - **Integrations & APIs:** REST API integration, Firebase SDK, WhatsApp click-to-chat links, Google Maps embeds, jsPDF document generation
-- **Tools & infrastructure:** Git, GitHub, VS Code, Visual Studio, Linux, Bash, Cisco Packet Tracer
+- **Tools & infrastructure:** Git, GitHub, pnpm, VS Code, Visual Studio, Linux, Bash, Cisco Packet Tracer
 - **Networking & security:** IPv4, subnetting, routing and switching, VLANs, DHCP, DNS, WiFi troubleshooting and Kali Linux fundamentals
 
 ## Featured work
