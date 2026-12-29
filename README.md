@@ -6,9 +6,11 @@ Professional portfolio showcasing full-stack web development, business systems, 
 
 ## Profile
 
-Software Developer and ICT Specialist with a completed BSc in Information Technology from North-West University (2026). I build responsive web experiences, practical business applications and technology solutions for real client requirements.
+Software Developer and ICT Specialist with undergraduate studies in Information Technology at North-West University. I build responsive web experiences, practical business applications and technology solutions for real client requirements. My professional profile is centred on practical skills, shipped projects and ongoing client work.
 
 ## Core technology stack
+
+My portfolio reflects technologies I have worked with across personal, academic and client projects. Proficiency varies by technology; project descriptions identify the tools used in each build.
 
 - **Frontend:** HTML5, CSS3, JavaScript (ES6+), React, Vite, Tailwind CSS, GSAP
 - **Backend:** Node.js, REST APIs, C#, ASP.NET Web Forms, Java, Python
